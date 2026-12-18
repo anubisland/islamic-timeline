@@ -1,7 +1,7 @@
 // Offline support: precache the app shell, then network-first for same-origin
 // GETs (so a deploy is picked up immediately) with the cache as fallback.
-// Narration MP3s (~470MB across voices) are cached only once played, never
-// precached. Keep SHELL's ?v= in step with index.html and bump CACHE_NAME on release.
+// Narration MP3s (~470MB across voices) are not cached: <audio> uses range
+// requests, which pass straight to the network. Keep SHELL's ?v= in step with index.html and bump CACHE_NAME on release.
 const CACHE_NAME = 'islamic-timeline-v2';
 const SHELL = [
   './',
@@ -16,7 +16,16 @@ const SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(SHELL.map((url) => fetch(url).then((res) => {
+        // Reject the SPA fallback (index.html served for a missing asset).
+        const html = (res.headers.get('content-type') || '').includes('text/html');
+        if (!res.ok || (html && url !== './' && url !== 'index.html')) {
+          throw new Error('[sw] bad shell entry ' + url);
+        }
+        return cache.put(url, res);
+      }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -43,7 +52,8 @@ self.addEventListener('fetch', (event) => {
           (res.headers.get('content-type') || '').includes('text/html');
         if (res.status === 200 && !spaFallback) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(req, copy))
+            .catch((err) => console.warn('[sw] cache.put failed', req.url, err)));
         }
         return res;
       })
