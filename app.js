@@ -502,6 +502,23 @@
   }
 
   // ── Imam render & timeline ─────────────────────────────
+  // ── Characters + sources (shared by render() and renderImam()) ──
+  // Values come from data files; escaped so stray markup can't inject.
+  function renderCharsAndSources(chars, srcs) {
+    $('chars-grid').innerHTML = (chars || []).map((c) => `
+      <div class="char-row">
+        <div class="char-ic">${escHtml(c.i)}</div>
+        <div>
+          <div class="char-nm">${escHtml(c.n)}</div>
+          <div class="char-rl">${escHtml(c.r)}</div>
+        </div>
+      </div>
+    `).join('');
+    $('src-list').innerHTML = (srcs || []).map((r) =>
+      `<span class="src-chip">📖 ${escHtml(r)}</span>`
+    ).join('');
+  }
+
   function renderImam() {
     const ev = IDB[IMAM];
     if (!ev) return;
@@ -541,17 +558,10 @@
 
     // Characters
     const chars = s[t('chars')];
-    $('chars-grid').innerHTML = (chars || []).map(function(c) {
-      return '<div class="char-row"><div class="char-ic">' + c.i + '</div><div><div class="char-nm">' + c.n + '</div><div class="char-rl">' + c.r + '</div></div></div>';
-    }).join('');
+    renderCharsAndSources(chars, s.srcs);
 
     // Lesson
     $('lesson-text').textContent = s[t('lesson')];
-
-    // Sources
-    $('src-list').innerHTML = (s.srcs || []).map(function(r) {
-      return '<span class="src-chip">📖 ' + r + '</span>';
-    }).join('');
 
     // Map badges
     $('badge-time').textContent = s[t('time')];
@@ -1209,23 +1219,10 @@
 
     // Characters
     const chars = s[t('chars')];
-    $('chars-grid').innerHTML = (chars || []).map((c) => `
-      <div class="char-row">
-        <div class="char-ic">${c.i}</div>
-        <div>
-          <div class="char-nm">${c.n}</div>
-          <div class="char-rl">${c.r}</div>
-        </div>
-      </div>
-    `).join('');
+    renderCharsAndSources(chars, s.srcs);
 
     // Lesson
     $('lesson-text').textContent = s[t('lesson')];
-
-    // Sources
-    $('src-list').innerHTML = (s.srcs || []).map((r) =>
-      `<span class="src-chip">📖 ${r}</span>`
-    ).join('');
 
     // Map badges
     $('badge-time').textContent = s[t('time')];
