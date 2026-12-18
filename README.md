@@ -160,3 +160,7 @@ Quranic verses are the word of Allah and are not subject to copyright.
 ---
 
 حسنة جارية — اللهم اجعله في ميزان حسناتنا
+
+## Hosting
+
+Also served at https://timeline.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (no build; copies the static files + `audio/` and rsyncs them over Cloudflare Access SSH). Paths in `index.html` / `manifest.json` are relative so the same files work on GitHub Pages and at the root.
