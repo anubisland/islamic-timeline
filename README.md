@@ -2,7 +2,7 @@
 
 > **Interactive bilingual (Arabic / English) timeline of the Prophet's biography and the era that followed — 10 eras, 72 stages: Pre-Prophethood (11), Meccan (16), Hijra (6), Badr (3), Medinan (11), and the five Rightly-Guided Caliphs (5 each).**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-anubisland.github.io-0a6b58?style=for-the-badge&logo=github)](https://anubisland.github.io/islamic-timeline/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-timeline.elwazir.org-0a6b58?style=for-the-badge)](https://timeline.elwazir.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-C5A059?style=for-the-badge)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-2.1.0-063529?style=for-the-badge)](CHANGELOG.md)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
@@ -163,4 +163,6 @@ Quranic verses are the word of Allah and are not subject to copyright.
 
 ## Hosting
 
-Also served at https://timeline.elwazir.org (self-hosted). Deploy with `scripts/deploy_elwazir.sh` (no build; copies the static files + `audio/` and rsyncs them over Cloudflare Access SSH). Paths in `index.html` / `manifest.json` are relative so the same files work on GitHub Pages and at the root.
+Live at https://timeline.elwazir.org (self-hosted; Caddy behind Cloudflare). Deploy with `scripts/deploy_elwazir.sh` (no build; copies the static files + `audio/` and rsyncs them over Cloudflare Access SSH). Paths in `index.html` / `manifest.json` are relative so the same files work on GitHub Pages and at the root.
+
+There is no build step and no test suite: run locally with `npm start` (static server), then deploy with `./scripts/deploy_elwazir.sh`. The service worker (`sw.js`) precaches the app shell for offline use; when you bump the `?v=` asset versions in `index.html`, update `SHELL` and `CACHE_NAME` in `sw.js` to match.
