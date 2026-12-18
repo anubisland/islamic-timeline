@@ -2,14 +2,14 @@
 // GETs (so a deploy is picked up immediately) with the cache as fallback.
 // Narration MP3s (~470MB across voices) are not cached: <audio> uses range
 // requests, which pass straight to the network. Keep SHELL's ?v= in step with index.html and bump CACHE_NAME on release.
-const CACHE_NAME = 'islamic-timeline-v2';
+const CACHE_NAME = 'islamic-timeline-v3';
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.6.7',
-  'data.js?v=3.6.7',
-  'data_imams.js?v=3.6.7',
-  'app.js?v=3.6.7',
+  'style.css?v=3.6.8',
+  'data.js?v=3.6.8',
+  'data_imams.js?v=3.6.8',
+  'app.js?v=3.6.8',
   'manifest.json',
   'icon-512.png'
 ];

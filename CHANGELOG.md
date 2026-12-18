@@ -4,6 +4,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.8] — 2026-12-17
+
+### Fixed
+- Service worker now precaches the app shell, so the app works offline (it previously cached nothing).
+- Characters/sources rendering deduplicated between Seerah and Imam views, with data escaped before `innerHTML`.
+
+### Added
+- Open Graph, Twitter and canonical tags; README points at https://timeline.elwazir.org.
+
 ## [3.6.7] — 2026-06-12
 
 ### Fixed
